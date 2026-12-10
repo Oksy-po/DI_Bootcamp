@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form>
+  <label for="fname">First name:</label><br>
+  <input type="text" id="fname" name="firstname"><br>
+  <label for="lname">Last name:</label><br>
+  <input type="text" id="lname" name="lastname"><br><br>
+  <input type="submit" value="Submit" id="submit">
+</form> 
+<ul class="usersAnswer"></ul>
+<script>
+//     Retrieve the form and console.log it.
+    let form=document.querySelector("form")
+    console.log(form)
+
+// Retrieve the inputs by their id and console.log them.
+
+    let id=document.getElementById("fname")
+    let id2=document.getElementById("lname")
+    let id3=document.getElementById("submit")
+
+    console.log(id)
+    console.log(id2)
+    console.log(id3)
+    
+
+// Retrieve the inputs by their name attribute and console.log them.
+ let attribute1=document.getElementsByName("firstname")[0]
+ let attribute2=document.getElementsByName("lastname")[0]
+ console.log(attribute1)
+ console.log(attribute2)
+
+
+// When the user submits the form (ie. submit event listener)
+// use event.preventDefault(), why ?
+// get the values of the input tags,
+// make sure that they are not empty,
+form.addEventListener("submit", function (event) {
+      // Stop the page from refreshing, so our code controls what happens
+      event.preventDefault();
+
+      // Get the values NOW, at the moment of submitting
+      let firstname = document.getElementsByTagName("input")[0].value;
+      let lastname  = document.getElementsByTagName("input")[1].value;
+
+      // Make sure they are not empty
+      if (firstname === "" || lastname === "") {
+        console.log("Please fill in both names!");
+      } else {
+        console.log("First name: " + firstname);
+        console.log("Last name: " + lastname);
+      }
+      let item=document.createElement("li")
+      item.textContent=firstname
+      let item2=document.createElement("li")
+      item2.textContent=lastname
+      let ul=document.getElementsByClassName("usersAnswer")[0]
+      ul.appendChild(item)
+      ul.appendChild(item2)
+    })
+// create an li per input value,
+// then append them to a the <ul class="usersAnswer"></ul>, below the form.
+</script>
+</body>
+</html>
