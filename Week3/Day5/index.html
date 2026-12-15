@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Coloring Squares</title>
+  <style>
+    /* Remove the browser's default spacing */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;            /* sidebar and grid sit side by side */
+      height: 100vh;            /* fill the whole screen height */
+      font-family: Arial, sans-serif;
+      user-select: none;        /* stops text from getting highlighted while you drag */
+    }
+
+    /* ---------- LEFT SIDE ---------- */
+    #sidebar {
+      width: 120px;
+      padding: 10px;
+      background-color: #eeeeee;
+      border-right: 2px solid #cccccc;
+    }
+
+    #clear-btn {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    #palette {
+      display: grid;
+      grid-template-columns: repeat(3, 30px);   /* 3 colors per row */
+      gap: 5px;
+    }
+
+    .color {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #999999;
+      cursor: pointer;
+    }
+
+    /* Your JS can add this class to the color that is picked,
+       so the user can see which one is active */
+    .color.selected {
+      outline: 3px solid black;
+      outline-offset: 1px;
+    }
+
+    /* ---------- RIGHT SIDE ---------- */
+    #grid {
+      flex: 1;                   /* take all the leftover width */
+      display: flex;
+      flex-wrap: wrap;           /* squares go to the next line when the row is full */
+      align-content: flex-start;
+    }
+
+    .square {
+      width: 20px;
+      height: 20px;
+      border: 1px solid #dddddd;
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LEFT SIDE: the color palette + the Clear button -->
+  <aside id="sidebar">
+    <button id="clear-btn">Clear</button>
+
+    <!-- Each small square is one color you can pick.
+         The color is stored in "data-color" so your JS can read it later. -->
+    <div id="palette">
+      <div class="color" data-color="red"        style="background-color: red;"></div>
+      <div class="color" data-color="orangered"  style="background-color: orangered;"></div>
+      <div class="color" data-color="orange"     style="background-color: orange;"></div>
+      <div class="color" data-color="gold"       style="background-color: gold;"></div>
+      <div class="color" data-color="yellow"     style="background-color: yellow;"></div>
+      <div class="color" data-color="yellowgreen" style="background-color: yellowgreen;"></div>
+      <div class="color" data-color="green"      style="background-color: green;"></div>
+      <div class="color" data-color="lightgreen" style="background-color: lightgreen;"></div>
+      <div class="color" data-color="turquoise"  style="background-color: turquoise;"></div>
+      <div class="color" data-color="cyan"       style="background-color: cyan;"></div>
+      <div class="color" data-color="lightblue"  style="background-color: lightblue;"></div>
+      <div class="color" data-color="dodgerblue" style="background-color: dodgerblue;"></div>
+      <div class="color" data-color="blue"       style="background-color: blue;"></div>
+      <div class="color" data-color="navy"       style="background-color: navy;"></div>
+      <div class="color" data-color="purple"     style="background-color: purple;"></div>
+      <div class="color" data-color="violet"     style="background-color: violet;"></div>
+      <div class="color" data-color="pink"       style="background-color: pink;"></div>
+      <div class="color" data-color="brown"      style="background-color: brown;"></div>
+      <div class="color" data-color="gray"       style="background-color: gray;"></div>
+      <div class="color" data-color="black"      style="background-color: black;"></div>
+      <div class="color" data-color="white"      style="background-color: white;"></div>
+    </div>
+  </aside>
+
+  <!-- RIGHT SIDE: the drawing board. It starts empty;
+       script.js fills it with small squares. -->
+  <main id="grid"></main>
+
+  <script src="script.js"></script>
+</body>
+</html>
